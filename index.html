@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 5 Engagement Activity | CRJU 5004</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:#1a2744; --gold:#c8a84b; --gold-lt:#f0dfa0; --slate:#4a5568;
+      --fog:#f4f5f7; --white:#ffffff; --border:#dde1ea;
+      --green:#2d6a4f; --green-lt:#d8f3dc;
+      --red:#9b2335; --red-lt:#fde8ea;
+      --amber:#92400e; --amber-lt:#fef3c7;
+      --teal:#0d6b74; --teal-lt:#d0f0f3;
+      --purple:#5a3e8a; --purple-lt:#ede8f7;
+      --radius:8px;
+    }
+    body { font-family:'DM Sans',sans-serif; background:var(--fog); color:var(--navy); line-height:1.65; }
+    .header-bar { background:var(--gold); height:5px; }
+    header { background:var(--navy); }
+    .header-inner { max-width:900px; margin:0 auto; padding:2.5rem 2rem 2rem; }
+    .course-label { font-family:'DM Mono',monospace; font-size:0.72rem; letter-spacing:0.14em; color:var(--gold-lt); text-transform:uppercase; margin-bottom:0.6rem; }
+    header h1 { font-family:'DM Serif Display',serif; font-size:2rem; font-weight:400; line-height:1.2; margin-bottom:0.4rem; color:#fff; }
+    header h1 span { color:var(--gold); }
+    .header-meta { font-size:0.85rem; color:#aab4cc; margin-top:0.75rem; }
+    .header-meta strong { color:var(--gold-lt); }
+    main { max-width:900px; margin:0 auto; padding:2.5rem 2rem 4rem; }
+    .card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius); padding:2rem; margin-bottom:2rem; }
+    .card h2 { font-family:'DM Serif Display',serif; font-size:1.3rem; font-weight:400; border-bottom:2px solid var(--gold); padding-bottom:0.5rem; margin-bottom:1.25rem; }
+    .card p { font-size:0.95rem; margin-bottom:0.85rem; }
+    .card p:last-child { margin-bottom:0; }
+    .tag { display:inline-block; font-family:'DM Mono',monospace; font-size:0.72rem; letter-spacing:0.06em; padding:0.15rem 0.55rem; border-radius:4px; font-weight:600; }
+    .tag-slo { background:#e8ecf5; color:var(--navy); border:1px solid #c0c9e0; }
+    .tag-time { background:var(--amber-lt); color:var(--amber); border:1px solid #fbbf24; }
+    .info-box { border-radius:var(--radius); padding:1rem 1.25rem; margin-bottom:1rem; font-size:0.9rem; }
+    .info-box.context { background:var(--teal-lt); border-left:4px solid var(--teal); }
+    .info-box.framework { background:var(--purple-lt); border-left:4px solid var(--purple); }
+    .info-box.tip { background:var(--amber-lt); border-left:4px solid #d97706; }
+    .info-box strong { display:block; margin-bottom:0.3rem; font-size:0.78rem; letter-spacing:0.07em; text-transform:uppercase; }
+    .section { border:1px solid var(--border); border-radius:var(--radius); margin-bottom:2rem; overflow:hidden; }
+    .section-header { background:var(--navy); color:var(--white); padding:0.85rem 1.25rem; display:flex; align-items:center; gap:1rem; }
+    .section-num { background:var(--gold); color:var(--navy); font-family:'DM Mono',monospace; font-size:0.78rem; font-weight:600; padding:0.2rem 0.55rem; border-radius:4px; white-space:nowrap; }
+    .section-header h3 { font-size:0.95rem; font-weight:600; }
+    .section-body { padding:1.5rem; }
+
+    /* SPSS-style output block */
+    .spss-output {
+      background:#1c1c2e; border:1px solid #3a3a5c; border-radius:var(--radius);
+      padding:0; margin:1rem 0; overflow:hidden; font-family:'DM Mono',monospace;
+    }
+    .spss-title {
+      background:#2a2a4a; color:#c8a84b; font-size:0.75rem; letter-spacing:0.1em;
+      text-transform:uppercase; padding:0.55rem 1rem; border-bottom:1px solid #3a3a5c;
+    }
+    .spss-table {
+      width:100%; border-collapse:collapse; font-size:0.78rem; color:#d0d8f0;
+    }
+    .spss-table th {
+      background:#252540; color:#8898cc; padding:0.5rem 0.85rem; text-align:left;
+      font-weight:500; font-size:0.72rem; letter-spacing:0.05em; border-bottom:1px solid #3a3a5c;
+    }
+    .spss-table td { padding:0.45rem 0.85rem; border-bottom:1px solid #262638; vertical-align:top; }
+    .spss-table tr:last-child td { border-bottom:none; }
+    .spss-table .hi { color:#f0dfa0; font-weight:600; }
+    .spss-table .dim { color:#5a6888; }
+    .spss-table .sig { color:#88e0a0; font-weight:600; }
+    .spss-table .ns { color:#e09090; }
+    .spss-note { color:#5a6888; font-size:0.7rem; padding:0.45rem 1rem 0.65rem; font-style:italic; }
+
+    /* Cross-tab */
+    .crosstab {
+      width:100%; border-collapse:collapse; font-size:0.82rem; margin:1rem 0;
+      background:var(--white);
+    }
+    .crosstab th {
+      background:var(--navy); color:var(--white); padding:0.55rem 0.8rem;
+      text-align:center; font-weight:500; font-size:0.78rem;
+    }
+    .crosstab th.row-header { text-align:left; }
+    .crosstab td { padding:0.5rem 0.8rem; border:1px solid var(--border); text-align:center; font-size:0.82rem; }
+    .crosstab td.row-label { text-align:left; font-weight:600; background:var(--fog); }
+    .crosstab td.total-row { background:#e8ecf5; font-weight:600; }
+    .crosstab td.total-col { background:#e8ecf5; font-weight:600; }
+    .pct { display:block; font-size:0.72rem; color:var(--slate); }
+
+    /* Framework badges */
+    .fw-badge {
+      display:inline-block; font-family:'DM Mono',monospace; font-size:0.68rem;
+      font-weight:600; letter-spacing:0.06em; padding:0.1rem 0.45rem; border-radius:3px;
+      margin-right:0.35rem; text-transform:uppercase;
+    }
+    .fw-exist  { background:#1a2744; color:#f0dfa0; }
+    .fw-strength { background:#5a3e8a; color:#ede8f7; }
+    .fw-nature { background:#0d6b74; color:#d0f0f3; }
+
+    .question-block { margin-bottom:1.25rem; }
+    .q-label { display:block; font-size:0.9rem; font-weight:600; color:var(--navy); margin-bottom:0.5rem; }
+    .q-num { display:inline-block; background:var(--navy); color:var(--gold); font-family:'DM Mono',monospace; font-size:0.72rem; padding:0.1rem 0.45rem; border-radius:3px; margin-right:0.4rem; }
+    .radio-group { display:flex; flex-direction:column; gap:0.4rem; margin-bottom:0.4rem; }
+    .radio-group label { display:flex; align-items:flex-start; gap:0.5rem; background:var(--fog); border:1.5px solid var(--border); border-radius:5px; padding:0.45rem 0.85rem; font-size:0.88rem; cursor:pointer; line-height:1.45; }
+    .radio-group label:hover { border-color:var(--navy); }
+    .radio-group label:has(input:checked) { background:#e8ecf5; border-color:var(--navy); }
+    .radio-group input[type="radio"] { accent-color:var(--navy); margin-top:0.22rem; flex-shrink:0; }
+    textarea.response-area { width:100%; font-family:'DM Sans',sans-serif; font-size:0.88rem; border:1.5px solid var(--border); border-radius:var(--radius); padding:0.75rem 1rem; resize:vertical; min-height:90px; color:var(--navy); background:var(--fog); line-height:1.6; }
+    textarea.response-area:focus { outline:2px solid var(--gold); border-color:var(--gold); background:var(--white); }
+    .feedback-msg { display:none; margin-top:0.45rem; font-size:0.83rem; padding:0.5rem 0.85rem; border-radius:5px; line-height:1.55; }
+    .feedback-msg.correct   { background:var(--green-lt); color:var(--green); border-left:3px solid var(--green); }
+    .feedback-msg.incorrect { background:var(--red-lt);   color:var(--red);   border-left:3px solid var(--red); }
+    .btn { font-family:'DM Sans',sans-serif; font-size:0.88rem; font-weight:600; padding:0.6rem 1.4rem; border-radius:5px; border:none; cursor:pointer; transition:opacity 0.15s,transform 0.1s; }
+    .btn:hover { opacity:0.88; } .btn:active { transform:scale(0.98); }
+    .btn-primary { background:var(--navy); color:var(--white); }
+    .btn-gold { background:var(--gold); color:var(--navy); }
+    .btn-sm { font-size:0.8rem; padding:0.4rem 1rem; }
+    .btn-outline { background:transparent; border:2px solid #4a5a80; color:#c8d0e0; }
+    .progress-bar-wrap { background:var(--border); border-radius:99px; height:6px; overflow:hidden; }
+    .progress-bar-fill { background:var(--gold); height:100%; border-radius:99px; transition:width 0.4s ease; width:0%; }
+    .progress-label { font-size:0.8rem; color:var(--slate); font-family:'DM Mono',monospace; }
+    #submission-section { display:none; }
+    .submission-box { background:var(--navy); color:var(--white); border-radius:var(--radius); padding:1.75rem; }
+    .submission-box h2 { font-family:'DM Serif Display',serif; font-size:1.3rem; font-weight:400; border-bottom:2px solid var(--gold); padding-bottom:0.5rem; margin-bottom:1.25rem; color:var(--white); }
+    .submission-box p { font-size:0.9rem; color:#c8d0e0; margin-bottom:0.75rem; }
+    #submission-output { background:#0f1b35; border:1px solid #2d3f6a; border-radius:var(--radius); padding:1.25rem; font-family:'DM Mono',monospace; font-size:0.78rem; color:#a8c0f0; line-height:1.8; white-space:pre-wrap; word-break:break-word; margin:1rem 0; max-height:400px; overflow-y:auto; display:none; }
+    .divider { border:none; border-top:1px solid var(--border); margin:1.25rem 0; }
+    footer { text-align:center; font-size:0.8rem; color:#8899bb; padding:2rem 1rem 3rem; }
+  </style>
+</head>
+<body>
+
+<div class="header-bar"></div>
+<header>
+  <div class="header-inner">
+    <div class="course-label">CRJU 5004 · Statistics for Criminal Justice · Week 5</div>
+    <h1>Engagement Activity: <span>Reading the Output — Existence, Strength, and Nature</span></h1>
+    <div class="header-meta">
+      <strong>Type:</strong> Output Interpretation &amp; Software Walkthrough &nbsp;|&nbsp;
+      <strong>Submission:</strong> Copy summary text into Canvas
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- OVERVIEW -->
+  <div class="card">
+    <h2>Overview &amp; Purpose</h2>
+    <p>This week covers three of the most widely used inferential tests in criminal justice research: chi-square, the independent samples t-test, and ANOVA. Each test answers a different question, but they all share the same interpretive framework: <strong>Existence, Strength, and Nature</strong>.</p>
+    <p>This activity presents realistic SPSS-style output for all three tests, drawn from a probationer dataset. Your job is to read and interpret each output — not to run the software yourself. The questions follow the Existence → Strength → Nature sequence that you will use in Assignment 3. Work through each section carefully before moving on.</p>
+
+    <div class="info-box framework">
+      <strong>The Interpretation Framework — Applied to All Three Tests This Week</strong>
+      <span style="font-size:0.88rem; line-height:1.7;">
+        <span class="fw-badge fw-exist">Existence</span> Does a statistically significant relationship exist? → Check the p-value against α = .05.<br>
+        <span class="fw-badge fw-strength">Strength</span> How strong is the relationship? → Check the effect size (Cramér's V, Cohen's d, or η²).<br>
+        <span class="fw-badge fw-nature">Nature</span> What does the pattern actually look like? → Examine cell percentages, group means, or post-hoc results.
+      </span>
+    </div>
+
+    <div class="info-box context">
+      <strong>Dataset Context — All Three Sections</strong>
+      All output in this activity comes from a simulated dataset of <strong>240 adult probationers</strong> from a mid-sized urban jurisdiction. Variables include prior criminal record (no priors / 1–2 priors / 3+ priors), sentence type (probation / jail / prison), supervision level (low / standard / intensive), days to first violation, risk score at intake (1–10), and sex (male / female). This is the same dataset structure used in Assignment 3.
+    </div>
+
+    <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
+      <span class="tag tag-slo">SLO 2 — Empirical Application</span>
+      <span class="tag tag-slo">SLO 4 — Statistical Techniques</span>
+      <span class="tag tag-slo">SLO 5 — Interpretation</span>
+      <span class="tag tag-time">⏱ 45–55 min</span>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="card" style="padding:1.25rem 2rem;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+      <span class="progress-label">Your progress</span>
+      <span class="progress-label" id="progress-text">0 of 3 sections complete</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-bar"></div></div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       SECTION 1: CHI-SQUARE
+  ══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">Section 01</span>
+      <h3>Chi-Square Test of Independence — Prior Record &amp; Sentence Type</h3>
+    </div>
+    <div class="section-body">
+
+      <p style="font-size:0.92rem; margin-bottom:1rem;">The output below examines whether prior criminal record (IV) is related to sentence type (DV) for a sample of 240 adult offenders. Review the cross-tabulation and chi-square results, then answer the questions.</p>
+
+      <!-- Cross-tab -->
+      <div style="overflow-x:auto;">
+        <p style="font-size:0.8rem; font-weight:600; color:var(--slate); margin-bottom:0.4rem; font-family:'DM Mono',monospace;">TABLE 1 — SENTENCE TYPE * PRIOR RECORD CROSSTABULATION (N = 240)</p>
+        <table class="crosstab">
+          <thead>
+            <tr>
+              <th class="row-header" style="width:22%;">Sentence Type</th>
+              <th>No Priors<br><span style="font-size:0.7rem; font-weight:400;">(n = 80)</span></th>
+              <th>1–2 Priors<br><span style="font-size:0.7rem; font-weight:400;">(n = 100)</span></th>
+              <th>3+ Priors<br><span style="font-size:0.7rem; font-weight:400;">(n = 60)</span></th>
+              <th>Row Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="row-label">Probation</td>
+              <td>42<span class="pct">52.5%</span></td>
+              <td>28<span class="pct">28.0%</span></td>
+              <td>10<span class="pct">16.7%</span></td>
+              <td class="total-col">80<span class="pct">33.3%</span></td>
+            </tr>
+            <tr>
+              <td class="row-label">Jail &lt; 1 yr</td>
+              <td>26<span class="pct">32.5%</span></td>
+              <td>38<span class="pct">38.0%</span></td>
+              <td>16<span class="pct">26.7%</span></td>
+              <td class="total-col">80<span class="pct">33.3%</span></td>
+            </tr>
+            <tr>
+              <td class="row-label">Prison 1+ yr</td>
+              <td>12<span class="pct">15.0%</span></td>
+              <td>34<span class="pct">34.0%</span></td>
+              <td>34<span class="pct">56.7%</span></td>
+              <td class="total-col">80<span class="pct">33.3%</span></td>
+            </tr>
+            <tr>
+              <td class="row-label total-row">Column Total</td>
+              <td class="total-row">80<span class="pct">100%</span></td>
+              <td class="total-row">100<span class="pct">100%</span></td>
+              <td class="total-row">60<span class="pct">100%</span></td>
+              <td class="total-row total-col">240</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size:0.75rem; color:var(--slate); margin-top:0.3rem;">Percentages calculated within columns (within IV category). Chi-square requires ≥ 80% of cells with expected frequency > 5.</p>
+      </div>
+
+      <!-- Chi-square output -->
+      <div class="spss-output">
+        <div class="spss-title">Chi-Square Tests</div>
+        <table class="spss-table">
+          <thead><tr><th>Statistic</th><th>Value</th><th>df</th><th>Asymptotic Sig. (2-sided)</th></tr></thead>
+          <tbody>
+            <tr><td>Pearson Chi-Square</td><td class="hi">28.614</td><td class="hi">4</td><td class="sig">.000</td></tr>
+            <tr><td>Likelihood Ratio</td><td>28.951</td><td>4</td><td class="sig">.000</td></tr>
+            <tr><td>N of Valid Cases</td><td>240</td><td class="dim">—</td><td class="dim">—</td></tr>
+          </tbody>
+        </table>
+        <div class="spss-note">0 cells (0.0%) have expected count less than 5. Minimum expected count = 20.00.</div>
+        <div class="spss-title" style="margin-top:0;">Symmetric Measures</div>
+        <table class="spss-table">
+          <thead><tr><th>Measure</th><th>Value</th><th>Approximate Sig.</th></tr></thead>
+          <tbody>
+            <tr><td>Nominal by Nominal — Cramér's V</td><td class="hi">.244</td><td class="sig">.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Questions -->
+      <div class="question-block">
+        <label class="q-label"><span class="q-num">Q1</span> <span class="fw-badge fw-exist">Existence</span> Based on the chi-square output, what decision do you make about the null hypothesis?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q1" value="a" onchange="chk('q1','b','q1-fb')"><span>Fail to reject H₀ — p = .000 is below .05, indicating the variables are independent</span></label>
+          <label><input type="radio" name="q1" value="b" onchange="chk('q1','b','q1-fb')"><span>Reject H₀ — p &lt; .001 provides strong evidence that prior record and sentence type are not independent; a statistically significant relationship exists</span></label>
+          <label><input type="radio" name="q1" value="c" onchange="chk('q1','b','q1-fb')"><span>Reject H₀ — but only because the sample is large enough that any result would be significant</span></label>
+          <label><input type="radio" name="q1" value="d" onchange="chk('q1','b','q1-fb')"><span>Fail to reject H₀ — a chi-square of 28.6 is too small to be meaningful</span></label>
+        </div>
+        <div class="feedback-msg" id="q1-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <label class="q-label"><span class="q-num">Q2</span> <span class="fw-badge fw-strength">Strength</span> Cramér's V = .244. How would you characterize the strength of this association, and what does it tell you beyond the p-value?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q2" value="a" onchange="chk('q2','c','q2-fb')"><span>The relationship is very strong — a Cramér's V of .244 explains nearly all the variance in sentence type</span></label>
+          <label><input type="radio" name="q2" value="b" onchange="chk('q2','c','q2-fb')"><span>The p-value is more important than Cramér's V — effect sizes are optional in chi-square analysis</span></label>
+          <label><input type="radio" name="q2" value="c" onchange="chk('q2','c','q2-fb')"><span>The relationship is moderate in strength. The p-value confirms it is statistically significant, but Cramér's V (.244) tells us the association is real yet not overwhelming — prior record explains some but not most of the variation in sentence type</span></label>
+          <label><input type="radio" name="q2" value="d" onchange="chk('q2','c','q2-fb')"><span>The relationship is too weak to interpret — only Cramér's V above .50 are worth reporting</span></label>
+        </div>
+        <div class="feedback-msg" id="q2-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <label class="q-label"><span class="q-num">Q3</span> <span class="fw-badge fw-nature">Nature</span> Looking at the cross-tabulation percentages, which cell shows the most striking pattern — and what does it tell you about the relationship between prior record and the most severe sentence outcome?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q3" value="a" onchange="chk('q3','b','q3-fb')"><span>Offenders with no priors were least likely to receive probation (52.5%), which suggests the system favors first-time offenders for incarceration</span></label>
+          <label><input type="radio" name="q3" value="b" onchange="chk('q3','b','q3-fb')"><span>56.7% of offenders with 3+ priors received prison sentences compared to just 15.0% of those with no priors — prior record is strongly associated with the most severe sentence outcomes</span></label>
+          <label><input type="radio" name="q3" value="c" onchange="chk('q3','b','q3-fb')"><span>The three sentence types are nearly equally distributed across all prior record categories, suggesting no meaningful pattern</span></label>
+          <label><input type="radio" name="q3" value="d" onchange="chk('q3','b','q3-fb')"><span>Jail sentences are the modal outcome for all prior record groups, indicating sentence type does not vary with criminal history</span></label>
+        </div>
+        <div class="feedback-msg" id="q3-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <label class="q-label"><span class="q-num">Q4</span> Written response (2–3 sentences): Write a complete APA-style summary sentence for these chi-square results, followed by one sentence interpreting the nature of the relationship in plain language for a policy audience. Use the format: χ²(df) = value, p [comparison] .05.</label>
+        <textarea class="response-area" id="q4-text" placeholder="Example format: A chi-square test of independence revealed... χ²(4) = 28.61, p < .001..."></textarea>
+      </div>
+
+      <button class="btn btn-primary btn-sm" onclick="markSection(1)">Mark Section 1 Complete</button>
+      <div class="feedback-msg" id="s1-complete-fb" style="display:none; margin-top:0.75rem;"></div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       SECTION 2: INDEPENDENT SAMPLES T-TEST
+  ══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">Section 02</span>
+      <h3>Independent Samples t-Test — Supervision Level &amp; Days to First Violation</h3>
+    </div>
+    <div class="section-body">
+
+      <p style="font-size:0.92rem; margin-bottom:1rem;">The output below tests whether probationers assigned to standard supervision differ from those assigned to intensive supervision in the number of days before their first violation. Review the group statistics and the full t-test output — including Levene's test — before answering.</p>
+
+      <!-- Group Statistics -->
+      <div class="spss-output">
+        <div class="spss-title">Group Statistics</div>
+        <table class="spss-table">
+          <thead><tr><th>Variable</th><th>Supervision Level</th><th>N</th><th>Mean</th><th>Std. Deviation</th><th>Std. Error Mean</th></tr></thead>
+          <tbody>
+            <tr><td>days_to_violation</td><td>Standard</td><td>80</td><td class="hi">112.4</td><td>68.3</td><td>7.64</td></tr>
+            <tr><td>days_to_violation</td><td>Intensive</td><td>80</td><td class="hi">148.7</td><td>71.9</td><td>8.04</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- T-test output -->
+      <div class="spss-output" style="margin-top:0.75rem;">
+        <div class="spss-title">Independent Samples Test</div>
+        <table class="spss-table">
+          <thead>
+            <tr>
+              <th rowspan="2" style="border-bottom:1px solid #3a3a5c;">Variable</th>
+              <th colspan="2" style="text-align:center; border-bottom:1px solid #5a3a5c; color:#c8a0e0;">Levene's Test for Equality of Variances</th>
+              <th colspan="5" style="text-align:center; border-bottom:1px solid #3a5c5c; color:#a0d8d0;">t-test for Equality of Means</th>
+            </tr>
+            <tr>
+              <th>F</th><th>Sig.</th>
+              <th>t</th><th>df</th><th>Sig. (2-tailed)</th><th>Mean Diff.</th><th>Std. Error Diff.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-size:0.75rem;">Equal variances assumed</td>
+              <td class="hi">0.312</td><td class="hi">.577</td>
+              <td class="hi">-3.29</td><td>158</td><td class="sig">.001</td><td>-36.3</td><td>11.04</td>
+            </tr>
+            <tr>
+              <td style="font-size:0.75rem;" class="dim">Equal variances not assumed</td>
+              <td class="dim">—</td><td class="dim">—</td>
+              <td class="dim">-3.29</td><td class="dim">157.6</td><td class="dim">.001</td><td class="dim">-36.3</td><td class="dim">11.04</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="spss-note">Cohen's d = 0.52 (calculated: |M₁ − M₂| / SDpooled = 36.3 / 70.1 = 0.52)</div>
+      </div>
+
+      <div class="question-block">
+        <label class="q-label"><span class="q-num">Q5</span> Levene's test for equality of variances shows F = 0.312, p = .577. What does this tell you, and which row of the t-test output should you use?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q5" value="a" onchange="chk('q5','b','q5-fb')"><span>Levene's p = .577 is significant, meaning variances are unequal — use the "equal variances not assumed" row</span></label>
+          <label><input type="radio" name="q5" value="b" onchange="chk('q5','b','q5-fb')"><span>Levene's p = .577 &gt; .05 means we fail to reject the assumption of equal variances — use the "equal variances assumed" row: t(158) = −3.29, p = .001</span></label>
+          <label><input type="radio" name="q5" value="c" onchange="chk('q5','b','q5-fb')"><span>Levene's test is irrelevant when both groups have the same n</span></label>
+          <label><input type="radio" name="q5" value="d" onchange="chk('q5','b','q5-fb')"><span>Levene's p = .577 means we must run an additional normality test before proceeding</span></label>
+        </div>
+        <div class="feedback-msg" id="q5-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <label class="q-label"><span class="q-num">Q6</span> <span class="fw-badge fw-exist">Existence</span> Based on the t-test result, what is your decision about H₀?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q6" value="a" onchange="chk('q6','b','q6-fb')"><span>Fail to reject H₀ — the mean difference of 36.3 days is not large enough to be meaningful</span></label>
+          <label><input type="radio" name="q6" value="b" onchange="chk('q6','b','q6-fb')"><span>Reject H₀ — t(158) = −3.29, p = .001 &lt; .05; there is a statistically significant difference in days to first violation between supervision groups</span></label>
+          <label><input type="radio" name="q6" value="c" onchange="chk('q6','b','q6-fb')"><span>Fail to reject H₀ — a negative t-statistic means the intensive group performed worse</span></label>
+          <label><input type="radio" name="q6" value="d" onchange="chk('q6','b','q6-fb')"><span>Reject H₀ — but only because the negative t-value is in the wrong direction from H₁</span></label>
+        </div>
+        <div class="feedback-msg" id="q6-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <label class="q-label"><span class="q-num">Q7</span> <span class="fw-badge fw-strength">Strength</span> Cohen's d = 0.52. What does this tell you about the practical significance of the difference?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q7" value="a" onchange="chk('q7','c','q7-fb')"><span>Cohen's d = 0.52 is negligible — only values above 1.0 indicate meaningful differences</span></label>
+          <label><input type="radio" name="q7" value="b" onchange="chk('q7','c','q7-fb')"><span>Cohen's d = 0.52 means the two groups are nearly identical in practice</span></label>
+          <label><input type="radio" name="q7" value="c" onchange="chk('q7','c','q7-fb')"><span>Cohen's d = 0.52 represents a medium effect size — the intensive supervision group went about half a standard deviation longer before a first violation, which is a practically meaningful difference in a supervision context</span></label>
+          <label><input type="radio" name="q7" value="d" onchange="chk('q7','c','q7-fb')"><span>Cohen's d is only interpretable when p &lt; .001, so it cannot be used here</span></label>
+        </div>
+        <div class="feedback-msg" id="q7-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <label class="q-label"><span class="q-num">Q8</span> <span class="fw-badge fw-nature">Nature</span> Written response (2–3 sentences): Describe the nature of this finding — which group had higher means, by how much, and what this means for probation supervision policy. Then write one APA-format results sentence: t(df) = value, p = value, d = value.</label>
+        <textarea class="response-area" id="q8-text" placeholder="Intensive supervision probationers went longer before... An independent samples t-test revealed... t(158) = ..."></textarea>
+      </div>
+
+      <button class="btn btn-primary btn-sm" onclick="markSection(2)">Mark Section 2 Complete</button>
+      <div class="feedback-msg" id="s2-complete-fb" style="display:none; margin-top:0.75rem;"></div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       SECTION 3: ANOVA
+  ══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">Section 03</span>
+      <h3>One-Way ANOVA — Supervision Level &amp; Risk Score at Intake</h3>
+    </div>
+    <div class="section-body">
+
+      <p style="font-size:0.92rem; margin-bottom:1rem;">Now all three supervision levels (low, standard, intensive) are compared on risk score at intake. ANOVA tests whether mean risk scores differ significantly across the three groups. Review the descriptives, ANOVA table, and post-hoc output below.</p>
+
+      <!-- Descriptives -->
+      <div class="spss-output">
+        <div class="spss-title">Descriptives — Risk Score by Supervision Level (N = 240)</div>
+        <table class="spss-table">
+          <thead><tr><th>Group</th><th>N</th><th>Mean</th><th>Std. Dev.</th><th>Min</th><th>Max</th></tr></thead>
+          <tbody>
+            <tr><td>Low Supervision</td><td>80</td><td class="hi">6.02</td><td>1.96</td><td>2.1</td><td>9.98</td></tr>
+            <tr><td>Standard Supervision</td><td>80</td><td class="hi">5.68</td><td>1.97</td><td>1.0</td><td>10.0</td></tr>
+            <tr><td>Intensive Supervision</td><td>80</td><td class="hi">4.30</td><td>2.06</td><td>1.0</td><td>10.0</td></tr>
+            <tr><td style="font-weight:600;">Total</td><td>240</td><td class="hi">5.33</td><td>2.08</td><td>1.0</td><td>10.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Levene's -->
+      <div class="spss-output" style="margin-top:0.5rem;">
+        <div class="spss-title">Levene's Test of Homogeneity of Variance</div>
+        <table class="spss-table">
+          <thead><tr><th>Levene Statistic</th><th>df1</th><th>df2</th><th>Sig.</th></tr></thead>
+          <tbody>
+            <tr><td>0.124</td><td>2</td><td>237</td><td class="hi">.884</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ANOVA table -->
+      <div class="spss-output" style="margin-top:0.5rem;">
+        <div class="spss-title">ANOVA — Risk Score</div>
+        <table class="spss-table">
+          <thead><tr><th>Source</th><th>Sum of Squares</th><th>df</th><th>Mean Square</th><th>F</th><th>Sig.</th></tr></thead>
+          <tbody>
+            <tr><td>Between Groups</td><td class="hi">82.14</td><td class="hi">2</td><td class="hi">41.07</td><td class="hi">9.87</td><td class="sig">.000</td></tr>
+            <tr><td>Within Groups</td><td>986.42</td><td>237</td><td>4.16</td><td class="dim">—</td><td class="dim">—</td></tr>
+            <tr><td style="font-weight:600;">Total</td><td>1068.56</td><td>239</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td></tr>
+          </tbody>
+        </table>
+        <div class="spss-note">η² = SS_Between / SS_Total = 82.14 / 1068.56 = .077</div>
+      </div>
+
+      <!-- Post-hoc -->
+      <div class="spss-output" style="margin-top:0.5rem;">
+        <div class="spss-title">Post-Hoc Tests — Tukey's HSD (Levene's p = .884 &gt; .05 → equal variances assumed)</div>
+        <table class="spss-table">
+          <thead><tr><th>Group (I)</th><th>Group (J)</th><th>Mean Difference (I−J)</th><th>Std. Error</th><th>Sig.</th><th>95% CI Lower</th><th>95% CI Upper</th></tr></thead>
+          <tbody>
+            <tr><td>Low</td><td>Standard</td><td>0.34</td><td>0.322</td><td class="ns">.548</td><td>−0.42</td><td>1.10</td></tr>
+            <tr><td>Low</td><td>Intensive</td><td class="hi">1.72</td><td>0.322</td><td class="sig">.000</td><td>0.96</td><td>2.48</td></tr>
+            <tr><td>Standard</td><td>Intensive</td><td class="hi">1.38</td><td>0.322</td><td class="sig">.000</td><td>0.62</td><td>2.14</td></tr>
+          </tbody>
+        </table>
+        <div class="spss-note">* Significant at p &lt; .05 level. Tukey's HSD used (equal variances assumed per Levene's test).</div>
+      </div>
+
+      <div class="question-block">
+        <label class="q-label"><span class="q-num">Q9</span> <span class="fw-badge fw-exist">Existence</span> The ANOVA F-statistic is 9.87 with p &lt; .001. What does this tell you — and what does it not tell you?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q9" value="a" onchange="chk('q9','c','q9-fb')"><span>It tells you that all three supervision groups have significantly different mean risk scores from each other</span></label>
+          <label><input type="radio" name="q9" value="b" onchange="chk('q9','c','q9-fb')"><span>It tells you that intensive supervision causes lower risk scores in the population</span></label>
+          <label><input type="radio" name="q9" value="c" onchange="chk('q9','c','q9-fb')"><span>It tells you that at least one group mean differs significantly from the others (p &lt; .001), but it does not identify which specific pairs differ — that requires post-hoc tests</span></label>
+          <label><input type="radio" name="q9" value="d" onchange="chk('q9','c','q9-fb')"><span>It tells you the ANOVA assumption of equal variances has been met</span></label>
+        </div>
+        <div class="feedback-msg" id="q9-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <label class="q-label"><span class="q-num">Q10</span> <span class="fw-badge fw-strength">Strength</span> η² = .077. Using the guidelines from the lecture (small ≈ .01–.06, medium ≈ .06–.14, large &gt; .14), how would you characterize the effect size, and what does it mean for interpretation?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q10" value="a" onchange="chk('q10','b','q10-fb')"><span>η² = .077 is a large effect — supervision level explains the majority of variance in risk scores</span></label>
+          <label><input type="radio" name="q10" value="b" onchange="chk('q10','b','q10-fb')"><span>η² = .077 is a medium effect — supervision level explains about 7.7% of the variance in risk scores at intake; the result is real but most of the variation in risk is explained by other factors</span></label>
+          <label><input type="radio" name="q10" value="c" onchange="chk('q10','b','q10-fb')"><span>η² = .077 is a negligible effect that does not warrant further interpretation</span></label>
+          <label><input type="radio" name="q10" value="d" onchange="chk('q10','b','q10-fb')"><span>η² cannot be interpreted until post-hoc tests are run</span></label>
+        </div>
+        <div class="feedback-msg" id="q10-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <label class="q-label"><span class="q-num">Q11</span> <span class="fw-badge fw-nature">Nature</span> Using the post-hoc output, which specific group pairs differ significantly, and which do not? What does this pattern tell us substantively about the relationship between supervision level and risk at intake?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q11" value="a" onchange="chk('q11','c','q11-fb')"><span>All three pairs differ significantly — low, standard, and intensive supervision probationers all have meaningfully different risk scores</span></label>
+          <label><input type="radio" name="q11" value="b" onchange="chk('q11','c','q11-fb')"><span>Only low vs. standard differs significantly (p = .548); low vs. intensive and standard vs. intensive are not significantly different</span></label>
+          <label><input type="radio" name="q11" value="c" onchange="chk('q11','c','q11-fb')"><span>Low vs. standard is not significantly different (p = .548), but both low vs. intensive and standard vs. intensive differ significantly (p &lt; .001) — intensive supervision is assigned to noticeably lower-risk probationers than either of the other two groups</span></label>
+          <label><input type="radio" name="q11" value="d" onchange="chk('q11','c','q11-fb')"><span>None of the pairwise comparisons are significant once Bonferroni correction is applied</span></label>
+        </div>
+        <div class="feedback-msg" id="q11-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <label class="q-label"><span class="q-num">Q12</span> Written response (3–4 sentences): Write a complete interpretive paragraph for these ANOVA results. Cover all three elements: Existence (report F, df, p in APA format), Strength (interpret η²), and Nature (describe the post-hoc pattern and what it means for how the agency appears to be assigning supervision levels). Consider whether this pattern is what you would expect if supervision assignment was based on risk.</label>
+        <textarea class="response-area" id="q12-text" placeholder="A one-way ANOVA revealed... F(2, 237) = 9.87, p < .001. Eta squared indicated... Post-hoc tests (Tukey's HSD) showed..."></textarea>
+      </div>
+
+      <button class="btn btn-primary btn-sm" onclick="markSection(3)">Mark Section 3 Complete</button>
+      <div class="feedback-msg" id="s3-complete-fb" style="display:none; margin-top:0.75rem;"></div>
+    </div>
+  </div>
+
+
+  <!-- SUBMISSION -->
+  <div id="submission-section">
+    <div class="submission-box">
+      <h2>Generate Your Submission Summary</h2>
+      <p>Click below to generate a summary of all your responses. Copy the full text block and paste it into the Canvas text entry box for this activity.</p>
+      <p style="color:#f0dfa0;"><strong>Completion grade:</strong> Full credit for genuine engagement with all three sections and substantive written responses. The written responses in this activity are direct preparation for Assignment 3 — treat them seriously.</p>
+      <button class="btn btn-gold" onclick="generateSummary()">Generate Submission Text</button>
+      <div id="submission-output"></div>
+      <div style="text-align:right; display:none;" id="copy-wrap">
+        <button class="btn btn-outline btn-sm" onclick="copyToClipboard()">Copy to Clipboard</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  CRJU 5004 · Statistics for Criminal Justice <br>
+  Week 5 Engagement Activity
+</footer>
+
+<script>
+  // ─── ANSWER KEY ─────────────────────────────────────────────────────
+  const answers = {
+    q1: { c:'b', ok:'✓ Correct. p < .001 is well below the .05 threshold — we reject H₀ and conclude that prior record and sentence type are not independent. The relationship is statistically significant.', no:'✗ Not quite. p = .000 (reported as p < .001) is far below α = .05. When p < α, we reject H₀ and conclude a significant relationship exists.' },
+    q2: { c:'c', ok:'✓ Correct. Cramér\'s V = .244 indicates a moderate association. The p-value tells you the result is unlikely due to chance; the effect size tells you how strong the relationship actually is. Both are needed for a complete picture.', no:'✗ Not quite. Cramér\'s V is the effect size for chi-square. Values around .1–.3 are generally considered small to moderate. Always report effect size alongside p-value — significance alone is insufficient.' },
+    q3: { c:'b', ok:'✓ Correct. The most striking cell is 56.7% of offenders with 3+ priors receiving prison sentences, compared to only 15.0% of those with no priors. This dramatic gradient is the "nature" of the relationship — prior record appears to be a powerful predictor of the most severe sentencing outcome.', no:'✗ Not quite. Look for the cell with the most dramatic percentage. The prison row shows a sharp gradient: 15.0% → 34.0% → 56.7% as prior record increases — that is the key pattern.' },
+    q5: { c:'b', ok:'✓ Correct. Levene\'s p = .577 is well above .05, so we fail to reject the equal variances assumption. Always use the "equal variances assumed" row when Levene\'s p > .05. The correct result is t(158) = −3.29, p = .001.', no:'✗ Not quite. When Levene\'s p > .05, variances are assumed equal — use the top row. Only switch to the "not assumed" row when Levene\'s p < .05.' },
+    q6: { c:'b', ok:'✓ Correct. t(158) = −3.29, p = .001 < .05 → reject H₀. The negative t-value simply means the standard supervision group\'s mean is lower than the intensive supervision group\'s mean — the sign tells us direction, not whether to reject.', no:'✗ Not quite. Compare p (.001) to α (.05). Since p < α, we reject H₀. The negative t indicates direction (standard < intensive), not failure to reject.' },
+    q7: { c:'c', ok:'✓ Correct. By convention, Cohen\'s d: small ≈ 0.2, medium ≈ 0.5, large ≈ 0.8. A d of 0.52 is a medium effect — the intensive supervision group went about half a standard deviation longer before violating. In a probation context, 36 days is operationally meaningful for supervision planning.', no:'✗ Not quite. Cohen\'s d: small ≈ .2, medium ≈ .5, large ≈ .8. A value of 0.52 falls in the medium range — statistically significant and practically meaningful.' },
+    q9: { c:'c', ok:'✓ Correct. The omnibus F-test (ANOVA) only tells you that at least one group mean is different from the others. It is intentionally silent about which pairs differ — that is exactly why post-hoc tests (Tukey\'s HSD here) are required when you reject H₀.', no:'✗ Not quite. The F-test is an omnibus test — it detects the presence of some difference but cannot identify where. Post-hoc tests are needed to locate specific significant pairs.' },
+    q10: { c:'b', ok:'✓ Correct. η² = .077 falls in the medium range (.06–.14). Supervision level explains about 7.7% of the variance in risk scores. The effect is real and meaningful, but the remaining ~92% of variance in risk is explained by other factors not in this model.', no:'✗ Not quite. η² guidelines: < .01 negligible, .01–.06 small, .06–.14 medium, > .14 large. At .077, this is a medium effect — supervision level explains 7.7% of risk score variance.' },
+    q11: { c:'c', ok:'✓ Correct. The Tukey\'s HSD output shows: Low vs. Standard not significant (p = .548); Low vs. Intensive significant (p < .001); Standard vs. Intensive significant (p < .001). The intensive group has meaningfully lower risk scores than both other groups. Low and standard supervision probationers are statistically similar in risk — the key distinction is between intensive and everyone else. This suggests the agency is reserving intensive supervision for lower-risk individuals, which is consistent with a risk-need-responsivity approach to supervision allocation.', no:'✗ Not quite. Read the Sig. column carefully: Low vs. Standard p = .548 (not significant); Low vs. Intensive p < .001 (significant); Standard vs. Intensive p < .001 (significant). Two of the three pairs differ.' },
+  };
+
+  function chk(name, correct, fbId) {
+    document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+      r.addEventListener('change', function() {
+        const fb = document.getElementById(fbId);
+        const a = answers[name];
+        const ok = this.value === correct;
+        fb.className = 'feedback-msg ' + (ok ? 'correct' : 'incorrect');
+        fb.textContent = ok ? a.ok : a.no;
+        fb.style.display = 'block';
+      }, { once: false });
+    });
+    // Also fire immediately if already checked
+    const sel = document.querySelector(`input[name="${name}"]:checked`);
+    if (sel) {
+      const fb = document.getElementById(fbId);
+      const a = answers[name];
+      const ok = sel.value === correct;
+      fb.className = 'feedback-msg ' + (ok ? 'correct' : 'incorrect');
+      fb.textContent = ok ? a.ok : a.no;
+      fb.style.display = 'block';
+    }
+  }
+
+  // Wire all radios
+  ['q1','q2','q3','q5','q6','q7','q9','q10','q11'].forEach(n => chk(n, answers[n].c, n+'-fb'));
+
+  // ─── SECTION COMPLETION ─────────────────────────────────────────────
+  const sectionComplete = {1:false, 2:false, 3:false};
+  function markSection(n) {
+    const writtenMap = {1:'q4-text', 2:'q8-text', 3:'q12-text'};
+    const written = document.getElementById(writtenMap[n]).value.trim();
+    const fb_el = document.getElementById(`s${n}-complete-fb`);
+    if (written.length < 60) {
+      fb_el.className = 'feedback-msg incorrect';
+      fb_el.textContent = 'Please complete the written response before marking this section done. The written response is the most important part of each section.';
+      fb_el.style.display = 'block';
+      return;
+    }
+    sectionComplete[n] = true;
+    fb_el.className = 'feedback-msg correct';
+    fb_el.textContent = `✓ Section ${n} marked complete.`;
+    fb_el.style.display = 'block';
+    const done = Object.values(sectionComplete).filter(Boolean).length;
+    document.getElementById('progress-bar').style.width = Math.round(done/3*100) + '%';
+    document.getElementById('progress-text').textContent = `${done} of 3 sections complete`;
+    if (done >= 1) document.getElementById('submission-section').style.display = 'block';
+  }
+
+  // ─── SUBMISSION ─────────────────────────────────────────────────────
+  function radio(name) { const el = document.querySelector(`input[name="${name}"]:checked`); return el ? (el.parentElement.querySelector('span')?.textContent || el.value) : '[not answered]'; }
+  function txt(id) { const el = document.getElementById(id); return el ? (el.value.trim() || '[not answered]') : '[not answered]'; }
+
+  function generateSummary() {
+    const now = new Date().toLocaleString();
+    let t = `CRJU 5004 — Week 5 Engagement Activity: Reading the Output — Existence, Strength, and Nature\n`;
+    t += `Submitted: ${now}\n${'='.repeat(65)}\n\n`;
+
+    t += `SECTION 1: Chi-Square — Prior Record & Sentence Type\n${'-'.repeat(50)}\n`;
+    t += `Q1 (Existence — decision): ${radio('q1')}\n`;
+    t += `Q2 (Strength — Cramér's V): ${radio('q2')}\n`;
+    t += `Q3 (Nature — pattern): ${radio('q3')}\n`;
+    t += `Q4 (Written — APA summary & plain-language interpretation):\n${txt('q4-text')}\n\n`;
+
+    t += `SECTION 2: t-Test — Supervision Level & Days to Violation\n${'-'.repeat(50)}\n`;
+    t += `Q5 (Levene's test interpretation): ${radio('q5')}\n`;
+    t += `Q6 (Existence — decision): ${radio('q6')}\n`;
+    t += `Q7 (Strength — Cohen's d): ${radio('q7')}\n`;
+    t += `Q8 (Written — nature & APA sentence):\n${txt('q8-text')}\n\n`;
+
+    t += `SECTION 3: ANOVA — Supervision Level & Risk Score\n${'-'.repeat(50)}\n`;
+    t += `Q9 (Existence — F-test interpretation): ${radio('q9')}\n`;
+    t += `Q10 (Strength — eta squared): ${radio('q10')}\n`;
+    t += `Q11 (Nature — post-hoc pattern): ${radio('q11')}\n`;
+    t += `Q12 (Written — full interpretive paragraph):\n${txt('q12-text')}\n\n`;
+
+    t += `${'='.repeat(65)}\nActivity completed via CRJU 5004 Week 5 interactive activity page.\n`;
+
+    const out = document.getElementById('submission-output');
+    out.textContent = t;
+    out.style.display = 'block';
+    document.getElementById('copy-wrap').style.display = 'block';
+    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function copyToClipboard() {
+    navigator.clipboard.writeText(document.getElementById('submission-output').textContent).then(() => {
+      const btn = document.querySelector('#copy-wrap button');
+      btn.textContent = '✓ Copied!';
+      setTimeout(() => btn.textContent = 'Copy to Clipboard', 2500);
+    }).catch(() => {
+      alert('Auto-copy not available. Select all text above and copy manually (Ctrl+A then Ctrl+C, or Cmd+A then Cmd+C).');
+    });
+  }
+</script>
+
+</body>
+</html>
